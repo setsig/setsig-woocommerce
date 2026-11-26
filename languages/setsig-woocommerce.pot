@@ -1,0 +1,459 @@
+# Copyright (C) 2026 setsig
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: setsig Physical Presence for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 07:55:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Domain: setsig-woocommerce\n"
+"X-Supported-Locales: en_US, tr_TR, de_DE, ar\n"
+
+#: setsig-woocommerce.php
+msgid "Settings"
+msgstr ""
+
+#: setsig-woocommerce.php
+msgid "setsig Physical Presence for WooCommerce requires WooCommerce 8.0 or newer to be installed and active."
+msgstr ""
+
+#: includes/class-setsig-api.php
+msgid "Webhook signing secret is not configured."
+msgstr ""
+
+#: includes/class-setsig-api.php
+msgid "Missing X-Setsig-Signature header."
+msgstr ""
+
+#: includes/class-setsig-api.php
+msgid "Malformed X-Setsig-Signature header."
+msgstr ""
+
+#: includes/class-setsig-api.php
+msgid "Webhook signature timestamp is outside the allowed replay tolerance window."
+msgstr ""
+
+#: includes/class-setsig-api.php
+msgid "Webhook signature verification failed."
+msgstr ""
+
+#: includes/class-setsig-api.php
+msgid "Failed to encode API request payload."
+msgstr ""
+
+#: includes/class-setsig-api.php
+msgid "setsig API Base URL is not configured."
+msgstr ""
+
+#: includes/class-setsig-api.php
+msgid "setsig API request failed."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "setsig"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Connection & Check-In"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Privacy & DPA Onboarding"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Use My Account Order View (default)"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "setsig API Configuration"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Configure your setsig Physical Presence API credentials. Secret keys are used exclusively for server-to-server requests; publishable keys are safe for browser kiosk widgets."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "API Base URL"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Base URL of your setsig verification API endpoint without a trailing slash."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Secret Key (sk_live_)"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Server-side secret key used to authenticate WooCommerce backend requests. Never exposed to storefront visitors."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Publishable Key (pk_live_)"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Frontend publishable key used by the [setsig_kiosk] and [setsig_order_verify] shortcodes."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Webhook Signing Secret"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "HMAC-SHA256 signing secret configured for your setsig webhook endpoint to verify X-Setsig-Signature headers."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Webhook Endpoint URL"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "API CONFIGURED"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "CREDENTIALS INCOMPLETE"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Register this endpoint in your setsig Console under Webhooks to receive real-time signed check-in confirmations."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Venue & Order Check-In Rules"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Control which WooCommerce orders require physical presence check-in and how customers access their verification pass."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Default Venue ID"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Default setsig Venue UUID assigned to eligible orders unless overridden at the product level."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Product Tag / Category Filter"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Comma-separated product tag or category slugs that trigger physical presence check-in (leave empty to apply to all orders)."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Check-In Mode"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Choose where customers see their cryptographic check-in card and verification link."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Thank You Page & My Account Order View"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "My Account Order View Only"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "On-Site Kiosk Only (Hide Storefront Card)"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Embedded Check-In Page"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Optional page containing the [setsig_order_verify] shortcode where signed check-in links direct customers."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "AVCI CMS — 1-Step KVKK / GDPR / DPA Onboarding"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Pre-filled Data Processing Addendum (DPA) and privacy disclosure summary for processing physical presence telemetry and Cryptographic Visual Evidence Chain records under KVKK and GDPR."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Data Controller Legal Name"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Data Protection Contact Email"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Registered Storefront Domain"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "KVKK / GDPR / DPA Consent"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "I confirm that this merchant acts as Data Controller, has reviewed the pre-filled AVCI CMS KVKK/GDPR/DPA schedule, and authorizes setsig to process cryptographic presence proofs and Cryptographic Visual Evidence Chain hashes for eligible orders."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "DPA ACTIVE"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "CONSENT REQUIRED"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "AVCI CMS Pre-Filled Privacy & DPA Summary"
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Controller: %1$s (%2$s). Scope: Pseudonymous order client tokens, geofence distance measurements, device attestation verdicts, and SHA-256 Cryptographic Visual Evidence Chain digests."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Data Minimization: No customer PII (name, email, phone) is transmitted inside deterministic client_token identifiers."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Legal Basis: Performance of contract (KVKK Art. 5/2-c, GDPR Art. 6/1-b) and explicit consent for optional live optical capture."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Integrity & Auditability: Cryptographic proofs are immutable and downloadable as signed JSON Evidence Packs per order."
+msgstr ""
+
+#: includes/class-setsig-settings.php
+msgid "Recorded acceptance timestamp (UTC): %s"
+msgstr ""
+
+#: includes/class-setsig-order-handler.php
+msgid "setsig physical presence check-in provisioned (status: PENDING_CHECKIN, token: %s)."
+msgstr ""
+
+#: includes/class-setsig-order-handler.php
+msgid "CHECKED IN — VERIFIED"
+msgstr ""
+
+#: includes/class-setsig-order-handler.php
+msgid "PENDING CHECK-IN"
+msgstr ""
+
+#: includes/class-setsig-order-handler.php
+msgid "Physical Presence Check-In Pass"
+msgstr ""
+
+#: includes/class-setsig-order-handler.php
+msgid "Your physical presence at the venue has been cryptographically verified and recorded on this order."
+msgstr ""
+
+#: includes/class-setsig-order-handler.php
+msgid "Verified At: %s"
+msgstr ""
+
+#: includes/class-setsig-order-handler.php
+msgid "Geofence Distance: %sm"
+msgstr ""
+
+#: includes/class-setsig-order-handler.php
+msgid "When you arrive at the venue, open your signed check-in link and scan the dynamic QR code displayed on the on-site terminal to complete verification."
+msgstr ""
+
+#: includes/class-setsig-order-handler.php
+msgid "Open Check-In Verification"
+msgstr ""
+
+#: includes/class-setsig-webhook.php
+msgid "Webhook payload exceeds the 1 MB maximum size limit."
+msgstr ""
+
+#: includes/class-setsig-webhook.php
+msgid "Webhook body is not valid JSON."
+msgstr ""
+
+#: includes/class-setsig-webhook.php
+msgid "Webhook payload is missing client_token."
+msgstr ""
+
+#: includes/class-setsig-webhook.php
+msgid "No matching WooCommerce order found for client_token."
+msgstr ""
+
+#: includes/class-setsig-webhook.php
+msgid "setsig Physical Presence Verified (CHECKED_IN)."
+msgstr ""
+
+#: includes/class-setsig-webhook.php
+msgid "Session: %s"
+msgstr ""
+
+#: includes/class-setsig-webhook.php
+msgid "Distance: %sm"
+msgstr ""
+
+#: includes/class-setsig-webhook.php
+msgid "Visual Evidence SHA-256: %s"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "setsig Cryptographic Presence Proof"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "No physical presence check-in required for this order."
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Status"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Client Token"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Verified At (UTC)"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Geofence Distance"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Session ID"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Device Attestation"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "HMAC Session Seal"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Cryptographic Visual Evidence Chain (SHA-256)"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Inspect Visual Evidence"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Download JSON Evidence Pack"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "You do not have permission to export setsig evidence packs."
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Forbidden"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Invalid or expired security token."
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Invalid Request"
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Order not found."
+msgstr ""
+
+#: includes/class-setsig-metabox.php
+msgid "Not Found"
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Physical Presence Check-In Terminal"
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "setsig Kiosk requires an API Base URL, Publishable Key (pk_live_), and Venue ID."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "setsig Dynamic TOTP Terminal"
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Connecting to verification engine..."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Awaiting active venue token..."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Connection interrupted. Retrying..."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Open your signed check-in link from your WooCommerce order confirmation or My Account page to verify your physical presence."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Order could not be found."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Check-in token mismatch."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Order #%s Verified"
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Verify Physical Presence for Order #%s"
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Enter the 6-digit dynamic code displayed on the venue terminal and allow location access to seal your presence proof."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Dynamic Venue Code (TOTP)"
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Verify Presence Now"
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Browser geolocation is required for physical presence verification."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Acquiring location and verifying cryptographic proof..."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Presence verified! Reloading order status..."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Verification failed. Please check the code and ensure you are inside the venue."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Network error contacting setsig verification engine."
+msgstr ""
+
+#: includes/class-setsig-shortcodes.php
+msgid "Location permission denied. Enable location services to complete check-in."
+msgstr ""

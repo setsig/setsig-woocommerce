@@ -1,0 +1,9 @@
+.DS_Store
+*.log
+*.zip
+vendor/
+node_modules/
+.idea/
+.vscode/
+.env
+.env.local
