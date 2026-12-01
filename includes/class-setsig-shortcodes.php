@@ -121,10 +121,12 @@ final class Setsig_WC_Shortcodes {
 				.then(function (res) { return res.json(); })
 				.then(function (json) {
 					var data = (json && json.data) ? json.data : json;
-					if (data && data.totp_code) {
-						codeEl.textContent = String(data.totp_code);
-						payloadEl.textContent = String(data.qr_payload || data.token || '');
-						remaining = Number(data.ttl_seconds || cfg.refreshInterval || 30);
+					var qrPayload = data && (data.qr_payload || data.token || '');
+					var displayCode = data && (data.totp_code || data.token_id || qrPayload);
+					if (data && displayCode) {
+						codeEl.textContent = String(displayCode);
+						payloadEl.textContent = String(qrPayload);
+						remaining = Number(data.ttl_remaining || data.ttl_seconds || cfg.refreshInterval || 30);
 					} else {
 						payloadEl.textContent = <?php echo wp_json_encode( __( 'Awaiting active venue token...', 'setsig-woocommerce' ) ); ?>;
 					}
@@ -293,12 +295,20 @@ final class Setsig_WC_Shortcodes {
 								'X-Setsig-Client': cfg.clientHeader
 							},
 							body: JSON.stringify({
-								venue_id: cfg.venueId,
-								client_token: cfg.clientToken,
-								totp_code: totpCode,
-								latitude: pos.coords.latitude,
-								longitude: pos.coords.longitude,
-								accuracy_meters: pos.coords.accuracy
+								qr_payload: totpCode,
+								client_binding: {
+									client_token: cfg.clientToken,
+									user_ref: 'wc_order_' + String(cfg.orderId || '')
+								},
+								telemetry: {
+									latitude: pos.coords.latitude,
+									longitude: pos.coords.longitude,
+									accuracy_meters: pos.coords.accuracy
+								},
+								attestation: {
+									platform: 'web_none',
+									token: ''
+								}
 							})
 						})
 						.then(function (res) { return res.json().then(function (body) { return { ok: res.ok, body: body }; }); })

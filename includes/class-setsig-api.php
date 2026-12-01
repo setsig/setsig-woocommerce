@@ -173,7 +173,7 @@ final class Setsig_WC_API {
 			);
 		}
 
-		$signed_payload = $timestamp . '.' . $raw_body;
+		$signed_payload = 't=' . $timestamp . '.' . $raw_body;
 		$expected       = $this->compute_hmac_hex( $signed_payload, $secret );
 
 		foreach ( $signatures as $candidate ) {
