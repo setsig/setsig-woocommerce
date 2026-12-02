@@ -4,7 +4,7 @@
  * Description: Cryptographic Proof-of-Physical-Presence check-in, dynamic TOTP verification, geofence enforcement, and Cryptographic Visual Evidence Chain for WooCommerce orders.
  * Version: 1.0.0
  * Author: setsig
- * Text Domain: setsig-woocommerce
+ * Text Domain: setsig-physical-presence-for-woocommerce
  * Domain Path: /languages
  * Requires at least: 6.4
  * Requires PHP: 8.1
@@ -84,7 +84,7 @@ final class Setsig_WooCommerce_Plugin {
 	 */
 	public function load_textdomain(): void {
 		load_plugin_textdomain(
-			'setsig-woocommerce',
+			'setsig-physical-presence-for-woocommerce',
 			false,
 			dirname( SETSIG_WC_PLUGIN_BASENAME ) . '/languages'
 		);
@@ -155,7 +155,7 @@ final class Setsig_WooCommerce_Plugin {
 		$custom_link  = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( $settings_url ),
-			esc_html__( 'Settings', 'setsig-woocommerce' )
+			esc_html__( 'Settings', 'setsig-physical-presence-for-woocommerce' )
 		);
 		array_unshift( $links, $custom_link );
 		return $links;
@@ -167,7 +167,7 @@ final class Setsig_WooCommerce_Plugin {
 	public function render_missing_woocommerce_notice(): void {
 		printf(
 			'<div class="notice notice-error"><p>%s</p></div>',
-			esc_html__( 'setsig Physical Presence for WooCommerce requires WooCommerce 8.0 or newer to be installed and active.', 'setsig-woocommerce' )
+			esc_html__( 'setsig Physical Presence for WooCommerce requires WooCommerce 8.0 or newer to be installed and active.', 'setsig-physical-presence-for-woocommerce' )
 		);
 	}
 }

@@ -126,7 +126,7 @@ final class Setsig_WC_API {
 		if ( '' === $secret ) {
 			return new WP_Error(
 				'setsig_missing_webhook_secret',
-				__( 'Webhook signing secret is not configured.', 'setsig-woocommerce' ),
+				__( 'Webhook signing secret is not configured.', 'setsig-physical-presence-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -134,7 +134,7 @@ final class Setsig_WC_API {
 		if ( '' === trim( $signature_header ) ) {
 			return new WP_Error(
 				'setsig_missing_signature',
-				__( 'Missing X-Setsig-Signature header.', 'setsig-woocommerce' ),
+				__( 'Missing X-Setsig-Signature header.', 'setsig-physical-presence-for-woocommerce' ),
 				array( 'status' => 401 )
 			);
 		}
@@ -160,7 +160,7 @@ final class Setsig_WC_API {
 		if ( null === $timestamp || empty( $signatures ) ) {
 			return new WP_Error(
 				'setsig_malformed_signature',
-				__( 'Malformed X-Setsig-Signature header.', 'setsig-woocommerce' ),
+				__( 'Malformed X-Setsig-Signature header.', 'setsig-physical-presence-for-woocommerce' ),
 				array( 'status' => 401 )
 			);
 		}
@@ -168,7 +168,7 @@ final class Setsig_WC_API {
 		if ( abs( time() - $timestamp ) > $tolerance ) {
 			return new WP_Error(
 				'setsig_signature_expired',
-				__( 'Webhook signature timestamp is outside the allowed replay tolerance window.', 'setsig-woocommerce' ),
+				__( 'Webhook signature timestamp is outside the allowed replay tolerance window.', 'setsig-physical-presence-for-woocommerce' ),
 				array( 'status' => 401 )
 			);
 		}
@@ -184,7 +184,7 @@ final class Setsig_WC_API {
 
 		return new WP_Error(
 			'setsig_invalid_signature',
-			__( 'Webhook signature verification failed.', 'setsig-woocommerce' ),
+			__( 'Webhook signature verification failed.', 'setsig-physical-presence-for-woocommerce' ),
 			array( 'status' => 401 )
 		);
 	}
@@ -270,7 +270,7 @@ final class Setsig_WC_API {
 		if ( false === $encoded ) {
 			return new WP_Error(
 				'setsig_json_encode_error',
-				__( 'Failed to encode API request payload.', 'setsig-woocommerce' )
+				__( 'Failed to encode API request payload.', 'setsig-physical-presence-for-woocommerce' )
 			);
 		}
 
@@ -340,7 +340,7 @@ final class Setsig_WC_API {
 		if ( '' === $base ) {
 			return new WP_Error(
 				'setsig_missing_api_url',
-				__( 'setsig API Base URL is not configured.', 'setsig-woocommerce' )
+				__( 'setsig API Base URL is not configured.', 'setsig-physical-presence-for-woocommerce' )
 			);
 		}
 
@@ -388,7 +388,7 @@ final class Setsig_WC_API {
 		$decoded     = json_decode( $raw_body, true );
 
 		if ( $status_code < 200 || $status_code >= 300 ) {
-			$message = __( 'setsig API request failed.', 'setsig-woocommerce' );
+			$message = __( 'setsig API request failed.', 'setsig-physical-presence-for-woocommerce' );
 			if ( is_array( $decoded ) && isset( $decoded['error']['message'] ) && is_string( $decoded['error']['message'] ) ) {
 				$message = $decoded['error']['message'];
 			}

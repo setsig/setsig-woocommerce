@@ -91,7 +91,7 @@ final class Setsig_WC_Order_Handler {
 		$order->add_order_note(
 			sprintf(
 				/* translators: %s: deterministic client token */
-				__( 'setsig physical presence check-in provisioned (status: PENDING_CHECKIN, token: %s).', 'setsig-woocommerce' ),
+				__( 'setsig physical presence check-in provisioned (status: PENDING_CHECKIN, token: %s).', 'setsig-physical-presence-for-woocommerce' ),
 				$client_token
 			)
 		);
@@ -217,8 +217,8 @@ final class Setsig_WC_Order_Handler {
 		$is_checked_in = self::STATUS_CHECKED_IN === $status;
 
 		$badge_label = $is_checked_in
-			? __( 'CHECKED IN — VERIFIED', 'setsig-woocommerce' )
-			: __( 'PENDING CHECK-IN', 'setsig-woocommerce' );
+			? __( 'CHECKED IN — VERIFIED', 'setsig-physical-presence-for-woocommerce' )
+			: __( 'PENDING CHECK-IN', 'setsig-physical-presence-for-woocommerce' );
 		$badge_bg    = $is_checked_in ? 'rgba(16,185,129,0.14)' : 'rgba(245,158,11,0.14)';
 		$badge_color = $is_checked_in ? '#34d399' : '#fbbf24';
 		$badge_bdr   = $is_checked_in ? 'rgba(16,185,129,0.35)' : 'rgba(245,158,11,0.35)';
@@ -226,7 +226,7 @@ final class Setsig_WC_Order_Handler {
 		<section class="setsig-wc-checkin-card" style="margin:24px 0;padding:22px;background:#09090b;color:#f4f4f5;border:1px solid rgba(255,255,255,0.12);border-radius:12px;font-family:system-ui,-apple-system,sans-serif;">
 			<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
 				<h2 style="margin:0;font-size:17px;font-weight:600;color:#ffffff;letter-spacing:-0.01em;">
-					<?php esc_html_e( 'Physical Presence Check-In Pass', 'setsig-woocommerce' ); ?>
+					<?php esc_html_e( 'Physical Presence Check-In Pass', 'setsig-physical-presence-for-woocommerce' ); ?>
 				</h2>
 				<span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;background:<?php echo esc_attr( $badge_bg ); ?>;color:<?php echo esc_attr( $badge_color ); ?>;border:1px solid <?php echo esc_attr( $badge_bdr ); ?>;">
 					<?php echo esc_html( $badge_label ); ?>
@@ -235,7 +235,7 @@ final class Setsig_WC_Order_Handler {
 
 			<?php if ( $is_checked_in ) : ?>
 				<p style="margin:0 0 12px 0;color:#a1a1aa;font-size:14px;line-height:1.5;">
-					<?php esc_html_e( 'Your physical presence at the venue has been cryptographically verified and recorded on this order.', 'setsig-woocommerce' ); ?>
+					<?php esc_html_e( 'Your physical presence at the venue has been cryptographically verified and recorded on this order.', 'setsig-physical-presence-for-woocommerce' ); ?>
 				</p>
 				<div style="display:flex;flex-wrap:wrap;gap:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#d4d4d8;">
 					<?php if ( '' !== $verified_at ) : ?>
@@ -243,7 +243,7 @@ final class Setsig_WC_Order_Handler {
 							<?php
 							printf(
 								/* translators: %s: ISO-8601 timestamp */
-								esc_html__( 'Verified At: %s', 'setsig-woocommerce' ),
+								esc_html__( 'Verified At: %s', 'setsig-physical-presence-for-woocommerce' ),
 								esc_html( $verified_at )
 							);
 							?>
@@ -254,7 +254,7 @@ final class Setsig_WC_Order_Handler {
 							<?php
 							printf(
 								/* translators: %s: distance in meters */
-								esc_html__( 'Geofence Distance: %sm', 'setsig-woocommerce' ),
+								esc_html__( 'Geofence Distance: %sm', 'setsig-physical-presence-for-woocommerce' ),
 								esc_html( $distance )
 							);
 							?>
@@ -263,12 +263,12 @@ final class Setsig_WC_Order_Handler {
 				</div>
 			<?php else : ?>
 				<p style="margin:0 0 16px 0;color:#a1a1aa;font-size:14px;line-height:1.5;">
-					<?php esc_html_e( 'When you arrive at the venue, open your signed check-in link and scan the dynamic QR code displayed on the on-site terminal to complete verification.', 'setsig-woocommerce' ); ?>
+					<?php esc_html_e( 'When you arrive at the venue, open your signed check-in link and scan the dynamic QR code displayed on the on-site terminal to complete verification.', 'setsig-physical-presence-for-woocommerce' ); ?>
 				</p>
 				<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
 					<?php if ( '' !== $checkin_url ) : ?>
 						<a href="<?php echo esc_url( $checkin_url ); ?>" style="display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;background:#ffffff;color:#000000;font-weight:600;font-size:13px;border-radius:8px;text-decoration:none;">
-							<?php esc_html_e( 'Open Check-In Verification', 'setsig-woocommerce' ); ?>
+							<?php esc_html_e( 'Open Check-In Verification', 'setsig-physical-presence-for-woocommerce' ); ?>
 						</a>
 					<?php endif; ?>
 					<code style="padding:6px 10px;background:#111113;color:#a1a1aa;border:1px solid rgba(255,255,255,0.08);border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;">

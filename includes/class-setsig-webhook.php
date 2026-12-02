@@ -63,7 +63,7 @@ final class Setsig_WC_Webhook {
 		if ( strlen( $raw_body ) > self::MAX_BODY_BYTES ) {
 			return new WP_Error(
 				'setsig_payload_too_large',
-				__( 'Webhook payload exceeds the 1 MB maximum size limit.', 'setsig-woocommerce' ),
+				__( 'Webhook payload exceeds the 1 MB maximum size limit.', 'setsig-physical-presence-for-woocommerce' ),
 				array( 'status' => 413 )
 			);
 		}
@@ -84,7 +84,7 @@ final class Setsig_WC_Webhook {
 		if ( ! is_array( $payload ) ) {
 			return new WP_Error(
 				'setsig_invalid_json',
-				__( 'Webhook body is not valid JSON.', 'setsig-woocommerce' ),
+				__( 'Webhook body is not valid JSON.', 'setsig-physical-presence-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -114,7 +114,7 @@ final class Setsig_WC_Webhook {
 		if ( '' === $client_token ) {
 			return new WP_Error(
 				'setsig_missing_client_token',
-				__( 'Webhook payload is missing client_token.', 'setsig-woocommerce' ),
+				__( 'Webhook payload is missing client_token.', 'setsig-physical-presence-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -123,7 +123,7 @@ final class Setsig_WC_Webhook {
 		if ( ! $order instanceof WC_Order ) {
 			return new WP_Error(
 				'setsig_order_not_found',
-				__( 'No matching WooCommerce order found for client_token.', 'setsig-woocommerce' ),
+				__( 'No matching WooCommerce order found for client_token.', 'setsig-physical-presence-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -203,23 +203,23 @@ final class Setsig_WC_Webhook {
 		$order->save();
 
 		$note_parts = array(
-			__( 'setsig Physical Presence Verified (CHECKED_IN).', 'setsig-woocommerce' ),
+			__( 'setsig Physical Presence Verified (CHECKED_IN).', 'setsig-physical-presence-for-woocommerce' ),
 		);
 		if ( '' !== $session_id ) {
 			/* translators: %s: verification session ID */
-			$note_parts[] = sprintf( __( 'Session: %s', 'setsig-woocommerce' ), $session_id );
+			$note_parts[] = sprintf( __( 'Session: %s', 'setsig-physical-presence-for-woocommerce' ), $session_id );
 		}
 		if ( '' !== $distance_meters ) {
 			/* translators: %s: distance in meters */
-			$note_parts[] = sprintf( __( 'Distance: %sm', 'setsig-woocommerce' ), $distance_meters );
+			$note_parts[] = sprintf( __( 'Distance: %sm', 'setsig-physical-presence-for-woocommerce' ), $distance_meters );
 		}
 		if ( '' !== $verified_at ) {
 			/* translators: %s: ISO-8601 timestamp */
-			$note_parts[] = sprintf( __( 'Verified At: %s', 'setsig-woocommerce' ), $verified_at );
+			$note_parts[] = sprintf( __( 'Verified At: %s', 'setsig-physical-presence-for-woocommerce' ), $verified_at );
 		}
 		if ( '' !== $visual_proof_sha256 ) {
 			/* translators: %s: SHA-256 visual evidence digest */
-			$note_parts[] = sprintf( __( 'Visual Evidence SHA-256: %s', 'setsig-woocommerce' ), $visual_proof_sha256 );
+			$note_parts[] = sprintf( __( 'Visual Evidence SHA-256: %s', 'setsig-physical-presence-for-woocommerce' ), $visual_proof_sha256 );
 		}
 
 		$order->add_order_note( implode( ' | ', $note_parts ) );
