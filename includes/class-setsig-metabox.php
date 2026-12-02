@@ -53,7 +53,7 @@ final class Setsig_WC_Metabox {
 		foreach ( array_unique( $screens ) as $screen ) {
 			add_meta_box(
 				'setsig_presence_proof_metabox',
-				__( 'setsig Cryptographic Presence Proof', 'setsig-woocommerce' ),
+				__( 'setsig Cryptographic Presence Proof', 'setsig-physical-presence-for-woocommerce' ),
 				array( $this, 'render_metabox' ),
 				$screen,
 				'side',
@@ -89,7 +89,7 @@ final class Setsig_WC_Metabox {
 		if ( '' === $status ) {
 			printf(
 				'<p style="color:#71717a;font-size:12px;margin:0;">%s</p>',
-				esc_html__( 'No physical presence check-in required for this order.', 'setsig-woocommerce' )
+				esc_html__( 'No physical presence check-in required for this order.', 'setsig-physical-presence-for-woocommerce' )
 			);
 			return;
 		}
@@ -113,7 +113,7 @@ final class Setsig_WC_Metabox {
 		<div style="background:#000000;color:#f4f4f5;border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:14px;font-family:system-ui,-apple-system,sans-serif;">
 			<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
 				<span style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#a1a1aa;">
-					<?php esc_html_e( 'Status', 'setsig-woocommerce' ); ?>
+					<?php esc_html_e( 'Status', 'setsig-physical-presence-for-woocommerce' ); ?>
 				</span>
 				<span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:<?php echo esc_attr( $badge_bg ); ?>;color:<?php echo esc_attr( $badge_color ); ?>;border:1px solid <?php echo esc_attr( $badge_border ); ?>;">
 					<?php echo esc_html( $status ); ?>
@@ -122,52 +122,52 @@ final class Setsig_WC_Metabox {
 
 			<div style="background:#09090b;border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:10px;font-size:12px;line-height:1.6;">
 				<div style="margin-bottom:6px;">
-					<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'Client Token', 'setsig-woocommerce' ); ?></span>
+					<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'Client Token', 'setsig-physical-presence-for-woocommerce' ); ?></span>
 					<code style="background:transparent;color:#e4e4e7;padding:0;font-size:11px;word-break:break-all;"><?php echo esc_html( $client_token ); ?></code>
 				</div>
 
 				<?php if ( '' !== $verified_at ) : ?>
 					<div style="margin-bottom:6px;">
-						<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'Verified At (UTC)', 'setsig-woocommerce' ); ?></span>
+						<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'Verified At (UTC)', 'setsig-physical-presence-for-woocommerce' ); ?></span>
 						<span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#f4f4f5;"><?php echo esc_html( $verified_at ); ?></span>
 					</div>
 				<?php endif; ?>
 
 				<?php if ( '' !== $distance_meters ) : ?>
 					<div style="margin-bottom:6px;">
-						<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'Geofence Distance', 'setsig-woocommerce' ); ?></span>
+						<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'Geofence Distance', 'setsig-physical-presence-for-woocommerce' ); ?></span>
 						<span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#34d399;"><?php echo esc_html( $distance_meters . ' m' ); ?></span>
 					</div>
 				<?php endif; ?>
 
 				<?php if ( '' !== $session_id ) : ?>
 					<div style="margin-bottom:6px;">
-						<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'Session ID', 'setsig-woocommerce' ); ?></span>
+						<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'Session ID', 'setsig-physical-presence-for-woocommerce' ); ?></span>
 						<code style="background:transparent;color:#d4d4d8;padding:0;font-size:11px;word-break:break-all;"><?php echo esc_html( $session_id ); ?></code>
 					</div>
 				<?php endif; ?>
 
 				<?php if ( '' !== $attestation_status ) : ?>
 					<div style="margin-bottom:6px;">
-						<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'Device Attestation', 'setsig-woocommerce' ); ?></span>
+						<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'Device Attestation', 'setsig-physical-presence-for-woocommerce' ); ?></span>
 						<span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#e4e4e7;"><?php echo esc_html( $attestation_status ); ?></span>
 					</div>
 				<?php endif; ?>
 
 				<?php if ( '' !== $proof_signature ) : ?>
 					<div style="margin-bottom:6px;">
-						<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'HMAC Session Seal', 'setsig-woocommerce' ); ?></span>
+						<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'HMAC Session Seal', 'setsig-physical-presence-for-woocommerce' ); ?></span>
 						<code style="background:transparent;color:#a1a1aa;padding:0;font-size:10px;word-break:break-all;"><?php echo esc_html( substr( $proof_signature, 0, 32 ) . '...' ); ?></code>
 					</div>
 				<?php endif; ?>
 
 				<?php if ( '' !== $visual_proof_sha256 ) : ?>
 					<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">
-						<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'Cryptographic Visual Evidence Chain (SHA-256)', 'setsig-woocommerce' ); ?></span>
+						<span style="color:#71717a;display:block;font-size:10px;text-transform:uppercase;"><?php esc_html_e( 'Cryptographic Visual Evidence Chain (SHA-256)', 'setsig-physical-presence-for-woocommerce' ); ?></span>
 						<code style="background:transparent;color:#d4d4d8;padding:0;font-size:10px;word-break:break-all;display:block;margin-bottom:4px;"><?php echo esc_html( $visual_proof_sha256 ); ?></code>
 						<?php if ( '' !== $visual_proof_url ) : ?>
 							<a href="<?php echo esc_url( $visual_proof_url ); ?>" target="_blank" rel="noopener noreferrer" style="color:#ffffff;font-size:11px;text-decoration:underline;">
-								<?php esc_html_e( 'Inspect Visual Evidence', 'setsig-woocommerce' ); ?>
+								<?php esc_html_e( 'Inspect Visual Evidence', 'setsig-physical-presence-for-woocommerce' ); ?>
 							</a>
 						<?php endif; ?>
 					</div>
@@ -176,7 +176,7 @@ final class Setsig_WC_Metabox {
 
 			<div style="margin-top:12px;">
 				<a href="<?php echo esc_url( $download_url ); ?>" style="display:block;text-align:center;padding:8px 12px;background:#ffffff;color:#000000;font-weight:600;font-size:12px;border-radius:6px;text-decoration:none;">
-					<?php esc_html_e( 'Download JSON Evidence Pack', 'setsig-woocommerce' ); ?>
+					<?php esc_html_e( 'Download JSON Evidence Pack', 'setsig-physical-presence-for-woocommerce' ); ?>
 				</a>
 			</div>
 		</div>
@@ -189,8 +189,8 @@ final class Setsig_WC_Metabox {
 	public function handle_download_evidence_pack(): void {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			wp_die(
-				esc_html__( 'You do not have permission to export setsig evidence packs.', 'setsig-woocommerce' ),
-				esc_html__( 'Forbidden', 'setsig-woocommerce' ),
+				esc_html__( 'You do not have permission to export setsig evidence packs.', 'setsig-physical-presence-for-woocommerce' ),
+				esc_html__( 'Forbidden', 'setsig-physical-presence-for-woocommerce' ),
 				array( 'response' => 403 )
 			);
 		}
@@ -202,8 +202,8 @@ final class Setsig_WC_Metabox {
 
 		if ( $order_id <= 0 || ! wp_verify_nonce( $nonce, self::DOWNLOAD_ACTION . '_' . $order_id ) ) {
 			wp_die(
-				esc_html__( 'Invalid or expired security token.', 'setsig-woocommerce' ),
-				esc_html__( 'Invalid Request', 'setsig-woocommerce' ),
+				esc_html__( 'Invalid or expired security token.', 'setsig-physical-presence-for-woocommerce' ),
+				esc_html__( 'Invalid Request', 'setsig-physical-presence-for-woocommerce' ),
 				array( 'response' => 403 )
 			);
 		}
@@ -211,8 +211,8 @@ final class Setsig_WC_Metabox {
 		$order = wc_get_order( $order_id );
 		if ( ! $order instanceof WC_Order ) {
 			wp_die(
-				esc_html__( 'Order not found.', 'setsig-woocommerce' ),
-				esc_html__( 'Not Found', 'setsig-woocommerce' ),
+				esc_html__( 'Order not found.', 'setsig-physical-presence-for-woocommerce' ),
+				esc_html__( 'Not Found', 'setsig-physical-presence-for-woocommerce' ),
 				array( 'response' => 404 )
 			);
 		}

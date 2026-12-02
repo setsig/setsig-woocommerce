@@ -11,14 +11,14 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"X-Domain: setsig-woocommerce\n"
+"X-Domain: setsig-physical-presence-for-woocommerce\n"
 "X-Supported-Locales: en_US, tr_TR, de_DE, ar\n"
 
-#: setsig-woocommerce.php
+#: setsig-physical-presence-for-woocommerce.php
 msgid "Settings"
 msgstr ""
 
-#: setsig-woocommerce.php
+#: setsig-physical-presence-for-woocommerce.php
 msgid "setsig Physical Presence for WooCommerce requires WooCommerce 8.0 or newer to be installed and active."
 msgstr ""
 
